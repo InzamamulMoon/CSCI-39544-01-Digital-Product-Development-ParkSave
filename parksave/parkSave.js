@@ -43,7 +43,7 @@ export function useParkingSpot() {
 
   useEffect(() => {
     (async () => {
-      const { location_permission } = await Location.requestForegroundPermissionsAsync();
+      const { status: location_permission  } = await Location.requestForegroundPermissionsAsync();
       setPermission(location_permission === 'granted' ? 'granted' : 'denied');
       try {
         const raw_data = await AsyncStorage.getItem(SAVED_SPOT);
@@ -65,8 +65,8 @@ export function useParkingSpot() {
       const location_handler = await Location.watchPositionAsync(
         {
           accuracy: Location.Accuracy.High,
-          distance_change: 5,
-          distance_update_time: 2000,
+          distanceInterval: 5,
+          timeInterval: 2000,
         },
         (loc) => setCurrent_location(loc.coords)
       );
