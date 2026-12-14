@@ -105,6 +105,24 @@ export function useParkingSpot() {
     Linking.openSettings();
   }
 
+   function openMaps() {
+    if (!spot) return;
+    const url =
+      'https://www.google.com/maps/dir/?api=1' +
+      `&destination=${spot.latitude},${spot.longitude}` +
+      '&travelmode=walking';
+    Linking.openURL(url);
+  }
+
+  async function foundParkingSpot() {
+    try {
+      await AsyncStorage.removeItem(SAVED_SPOT);
+    } catch (e) {
+    }
+    setSpot(null);
+    setCurrent_location(null);
+  }
+
   
   return {
     permission, 
@@ -114,5 +132,7 @@ export function useParkingSpot() {
     error,
     saveSpot,
     openSettings,
+    openMaps,
+    foundParkingSpot,
   };
 }
