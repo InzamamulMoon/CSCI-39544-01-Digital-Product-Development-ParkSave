@@ -6,6 +6,16 @@ ParkSave is a free mobile app that saves where you parked with one tap, walks yo
 
 CSCI 39544 Digital Product Development, Hunter College · Team 6: Inzamamul Moon, Mustafa Kurt, Nafisa Maisha, Rakhmonjon Karimov
 
+## Try the live demo
+
+**[mustugr-parksave.expo.app](https://mustugr-parksave.expo.app)**: opens on any phone (iPhone or Android) or laptop, with no install or account.
+
+1. Open the link on your phone and tap **Allow** when the browser asks for your location.
+2. **Flow 1, find your car:** tap **Park here** → add your level/row and a photo → walk away and tap **Walk there** for the walking route → **Found my car**.
+3. **Flow 2, meter reminder:** long-press the word **Meter** → tap **2m demo** → after 1 minute a reminder appears → tap **+30 min**.
+
+The web demo is a browser version of the app: the reminder shows while the page is open, and the map is OpenStreetMap. The phone app (this repo, run with Expo Go) sends real phone notifications and uses Apple Maps / Google Maps.
+
 ---
 
 ## The problem
